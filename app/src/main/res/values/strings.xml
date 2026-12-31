@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">MathSprout</string>
+    <string name="app_tagline">Where young minds grow strong with numbers and play.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_hint">One parent Google account syncs profiles, stars, and progress across all your family devices.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_trophies">Trophies</string>
+    <string name="nav_family">Family</string>
+    <string name="add_child">Add Child</string>
+    <string name="edit_child">Edit Profile</string>
+    <string name="delete_child">Remove Profile</string>
+    <string name="save_label">Save</string>
+    <string name="cancel_label">Cancel</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="math_lab">Math Lab</string>
+    <string name="daily_goal">Daily Star Goal</string>
+    <string name="play_again">Play Again</string>
+    <string name="done_label">Done</string>
+    <string name="hero_banner_desc">Storybook garden with fox cub, owl, and floating numbers</string>
+    <string name="game_math_quest_desc">Colorful wooden blocks with stars and abacus</string>
+    <string name="game_memory_match_desc">Pastel matching cards with counting dots and shapes</string>
+    <string name="game_bubble_pop_desc">Rainbow floating bubbles with a cheerful yellow bird</string>
+</resources>

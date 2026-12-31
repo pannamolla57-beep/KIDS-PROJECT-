@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "KidProfile": {
+      "title": "KidProfile",
+      "description": "A child learner profile belonging to an authenticated parent account, storing avatar customization, adaptive age group, daily goal, stars, streak, and math progress.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner parent Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Child's display name (1 to 30 characters)."
+        },
+        "ageGroup": {
+          "type": "string",
+          "description": "Adaptive difficulty tier.",
+          "enum": ["AGE_4_6", "AGE_7_9", "AGE_10_12"]
+        },
+        "avatarKey": {
+          "type": "string",
+          "description": "Chosen mascot avatar identifier.",
+          "enum": ["fox", "owl", "panda", "bunny", "turtle", "frog", "cat", "rocket"]
+        },
+        "colorKey": {
+          "type": "string",
+          "description": "Chosen badge color theme.",
+          "enum": ["teal", "amber", "coral", "sky", "plum", "green"]
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Cumulative stars earned across all games."
+        },
+        "dailyStarsEarned": {
+          "type": "integer",
+          "description": "Stars earned on dailyGoalDate."
+        },
+        "dailyGoalStars": {
+          "type": "integer",
+          "description": "Daily star target set by parent (5 to 100)."
+        },
+        "dailyGoalDate": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) for dailyStarsEarned tracking."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current consecutive days played."
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Best consecutive days streak achieved."
+        },
+        "totalSolved": {
+          "type": "integer",
+          "description": "Total math questions or puzzles attempted."
+        },
+        "totalCorrect": {
+          "type": "integer",
+          "description": "Total math questions or puzzles answered correctly."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total completed educational game sessions."
+        },
+        "bestBubbleScore": {
+          "type": "integer",
+          "description": "High score in Number Bubble Pop."
+        },
+        "lastPlayedDate": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when the child last completed a game, or empty string if never played."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "ageGroup",
+        "avatarKey",
+        "colorKey",
+        "totalStars",
+        "dailyStarsEarned",
+        "dailyGoalStars",
+        "dailyGoalDate",
+        "currentStreak",
+        "bestStreak",
+        "totalSolved",
+        "totalCorrect",
+        "gamesPlayed",
+        "bestBubbleScore",
+        "lastPlayedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "An immutable completed educational game session record for a child learner, used for topic mastery bars, history, and achievement stickers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner parent Firebase Auth UID."
+        },
+        "kidId": {
+          "type": "string",
+          "description": "Document ID of the child profile under /users/{userId}/kids/{kidId}."
+        },
+        "gameType": {
+          "type": "string",
+          "description": "Identifier of the educational game played.",
+          "enum": ["MATH_QUEST", "BUBBLE_POP", "MEMORY_MATCH", "COMPARE_SCALE", "PATTERN_TRAIN", "COUNT_FRACTION"]
+        },
+        "topic": {
+          "type": "string",
+          "description": "Primary math topic practiced during the session.",
+          "enum": ["ADDITION", "SUBTRACTION", "MULTIPLICATION", "DIVISION", "MIXED", "LOGIC", "COUNTING", "FRACTIONS"]
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Number of correct answers or matches."
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Total number of rounds or items in the session."
+        },
+        "starsEarned": {
+          "type": "integer",
+          "description": "Stars awarded for this session."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Numeric game score achieved."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of completion; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "kidId",
+        "gameType",
+        "topic",
+        "correctCount",
+        "totalCount",
+        "starsEarned",
+        "score",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/kids/{kidId}": {
+      "schema": { "$ref": "#/entities/KidProfile" },
+      "description": "Child learner profiles scoped strictly to their authenticated parent UID."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Immutable educational game session logs scoped strictly to the authenticated parent UID."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MathSprout",
+  "description": "A playful family math and educational games app where kids build number skills, earn stars, and track progress together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
